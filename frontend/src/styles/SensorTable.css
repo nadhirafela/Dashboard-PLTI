@@ -1,0 +1,189 @@
+/* Sensor Table Styles */
+.sensor-table-container {
+  background: linear-gradient(135deg, #16213e, #0f1621);
+  border: 2px solid #0f3460;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.sensor-table-container:hover {
+  border-color: #00ff00;
+  box-shadow: 0 10px 30px rgba(0, 255, 0, 0.2);
+}
+
+.sensor-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.sensor-table thead {
+  background: rgba(0, 255, 0, 0.05);
+  border-bottom: 2px solid #0f3460;
+}
+
+.sensor-table th {
+  padding: 16px;
+  text-align: left;
+  color: #00ff00;
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-right: 1px solid #0f3460;
+}
+
+.sensor-table th:last-child {
+  border-right: none;
+}
+
+.sensor-table tbody tr {
+  border-bottom: 1px solid #0f3460;
+  transition: all 0.3s ease;
+}
+
+.sensor-table tbody tr:hover {
+  background: rgba(0, 255, 0, 0.05);
+}
+
+.table-row.normal {
+  color: #aaa;
+}
+
+.table-row.out-of-range {
+  background: rgba(255, 107, 107, 0.05);
+  color: #ff6b6b;
+}
+
+.sensor-table td {
+  padding: 16px;
+  border-right: 1px solid #0f3460;
+  font-size: 13px;
+}
+
+.sensor-table td:last-child {
+  border-right: none;
+}
+
+.sensor-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+  color: inherit;
+}
+
+.sensor-icon {
+  font-size: 18px;
+}
+
+.sensor-value {
+  font-family: 'Courier New', monospace;
+  color: #00ff00;
+}
+
+.table-row.out-of-range .sensor-value {
+  color: #ff6b6b;
+}
+
+.sensor-range {
+  font-size: 12px;
+  color: #888;
+  font-family: 'Courier New', monospace;
+}
+
+.sensor-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #00ff00;
+}
+
+.status-dot.out-of-range {
+  background: #ff6b6b;
+}
+
+.table-footer {
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.3);
+  border-top: 1px solid #0f3460;
+  text-align: right;
+}
+
+.table-footer p {
+  margin: 0;
+  color: #aaa;
+  font-size: 12px;
+}
+
+.table-footer strong {
+  color: #00ff00;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .sensor-table th,
+  .sensor-table td {
+    padding: 12px;
+    font-size: 12px;
+  }
+
+  .sensor-icon {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sensor-table {
+    display: block;
+    overflow-x: auto;
+  }
+
+  .sensor-table thead {
+    display: none;
+  }
+
+  .sensor-table tbody {
+    display: block;
+  }
+
+  .table-row {
+    display: block;
+    margin-bottom: 15px;
+    border: 1px solid #0f3460;
+    border-radius: 8px;
+    padding: 10px;
+  }
+
+  .sensor-table td {
+    display: block;
+    padding: 10px 0;
+    border: none;
+    border-right: none;
+    text-align: left;
+  }
+
+  .sensor-table td::before {
+    content: attr(data-label);
+    display: block;
+    font-weight: 600;
+    color: #00ff00;
+    font-size: 11px;
+    margin-bottom: 5px;
+  }
+
+  .sensor-name {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .table-footer {
+    text-align: center;
+  }
+}

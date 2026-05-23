@@ -1,0 +1,148 @@
+/* Navbar Styles */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30px;
+  height: 70px;
+  background: linear-gradient(to right, #0f0c29, #1a1a2e);
+  border-bottom: 2px solid #0f3460;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  flex-wrap: wrap;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar-brand h1 {
+  margin: 0;
+  color: #00ff00;
+  font-size: 22px;
+  text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.navbar-center {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: rgba(0, 255, 0, 0.1);
+  border: 1px solid #0f3460;
+  border-radius: 20px;
+  color: #00ff00;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-indicator.disconnected {
+  background: rgba(255, 107, 107, 0.1);
+  border-color: #ff6b6b;
+  color: #ff6b6b;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #00ff00;
+  animation: pulse 2s infinite;
+}
+
+.status-indicator.disconnected .status-dot {
+  background: #ff6b6b;
+  animation: none;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(0, 255, 0, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(0, 255, 0, 0);
+  }
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.username {
+  color: #aaa;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.logout-button {
+  padding: 8px 16px;
+  background: linear-gradient(135deg, #ff6b6b, #ff5252);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.logout-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+}
+
+.logout-button:active {
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0 15px;
+    height: auto;
+    min-height: 70px;
+    gap: 10px;
+  }
+
+  .navbar-brand h1 {
+    font-size: 18px;
+  }
+
+  .navbar-center {
+    order: 3;
+    flex-basis: 100%;
+    margin-top: 10px;
+    justify-content: flex-start;
+  }
+
+  .status-indicator {
+    font-size: 11px;
+    padding: 4px 10px;
+  }
+
+  .navbar-right {
+    gap: 10px;
+  }
+
+  .username {
+    display: none;
+  }
+
+  .logout-button {
+    padding: 6px 12px;
+    font-size: 11px;
+  }
+}

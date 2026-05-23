@@ -1,0 +1,211 @@
+/* Control Panel Styles */
+.control-panel {
+  background: linear-gradient(135deg, #16213e, #0f1621);
+  border: 2px solid #0f3460;
+  border-radius: 12px;
+  padding: 20px;
+  transition: all 0.3s ease;
+}
+
+.control-panel:hover {
+  border-color: #00ff00;
+  box-shadow: 0 10px 30px rgba(0, 255, 0, 0.2);
+}
+
+.control-header {
+  margin-bottom: 25px;
+}
+
+.control-header h3 {
+  margin: 0 0 8px 0;
+  color: #00ff00;
+  font-size: 18px;
+  text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+}
+
+.control-header p {
+  margin: 0;
+  color: #aaa;
+  font-size: 13px;
+}
+
+.control-buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.control-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+  border: 2px solid;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.control-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.control-btn:not(:disabled):active {
+  transform: translateY(2px);
+}
+
+.btn-icon {
+  font-size: 28px;
+}
+
+.btn-text {
+  display: block;
+  text-align: center;
+}
+
+/* Start Button */
+.btn-start {
+  border-color: #00ff00;
+  color: #00ff00;
+}
+
+.btn-start:hover:not(:disabled) {
+  background: rgba(0, 255, 0, 0.2);
+  box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+  transform: translateY(-2px);
+}
+
+/* Stop Button */
+.btn-stop {
+  border-color: #ffd93d;
+  color: #ffd93d;
+}
+
+.btn-stop:hover:not(:disabled) {
+  background: rgba(255, 217, 61, 0.2);
+  box-shadow: 0 0 20px rgba(255, 217, 61, 0.5);
+  transform: translateY(-2px);
+}
+
+/* Emergency Button */
+.btn-emergency {
+  border-color: #ff6b6b;
+  color: #ff6b6b;
+}
+
+.btn-emergency:hover:not(:disabled) {
+  background: rgba(255, 107, 107, 0.2);
+  box-shadow: 0 0 20px rgba(255, 107, 107, 0.5);
+  transform: translateY(-2px);
+}
+
+/* Command Status */
+.command-status {
+  background: rgba(0, 255, 0, 0.1);
+  border-left: 4px solid #00ff00;
+  border-radius: 4px;
+  padding: 15px;
+  margin-bottom: 20px;
+}
+
+.status-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.status-title {
+  color: #00ff00;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.status-time {
+  color: #aaa;
+  font-size: 11px;
+}
+
+.status-message {
+  color: #00ff00;
+  font-size: 13px;
+}
+
+/* Control Info */
+.control-info {
+  background: rgba(255, 217, 61, 0.08);
+  border-left: 4px solid #ffd93d;
+  border-radius: 4px;
+  padding: 15px;
+}
+
+.control-info h4 {
+  margin: 0 0 10px 0;
+  color: #ffd93d;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.control-info ul {
+  margin: 0;
+  padding-left: 20px;
+  list-style: none;
+}
+
+.control-info li {
+  color: #aaa;
+  font-size: 12px;
+  margin-bottom: 6px;
+  position: relative;
+  padding-left: 10px;
+}
+
+.control-info li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: #ffd93d;
+}
+
+.control-info li:last-child {
+  margin-bottom: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .control-panel {
+    padding: 15px;
+  }
+
+  .control-header h3 {
+    font-size: 16px;
+  }
+
+  .control-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .control-btn {
+    flex-direction: row;
+    padding: 15px;
+    justify-content: flex-start;
+  }
+
+  .btn-icon {
+    font-size: 24px;
+  }
+
+  .btn-text {
+    text-align: left;
+  }
+}

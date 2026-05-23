@@ -1,0 +1,145 @@
+/* Dashboard Layout */
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #0f0c29;
+  overflow: hidden;
+}
+
+.dashboard-container {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.dashboard-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 30px;
+  background: linear-gradient(to bottom, #0f0c29, #1a1a2e);
+  transition: all 0.3s ease;
+}
+
+.dashboard-content.sidebar-closed {
+  margin-left: 0;
+}
+
+.dashboard-content.sidebar-open {
+  margin-left: 0;
+}
+
+.dashboard-header {
+  margin-bottom: 30px;
+}
+
+.dashboard-header h1 {
+  color: #00ff00;
+  margin: 0 0 10px 0;
+  font-size: 28px;
+  text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+}
+
+.dashboard-header .timestamp {
+  color: #aaa;
+  margin: 0;
+  font-size: 13px;
+}
+
+/* Loading State */
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 400px;
+  gap: 20px;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid #0f3460;
+  border-top: 4px solid #00ff00;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading p {
+  color: #aaa;
+  font-size: 14px;
+}
+
+/* Monitoring Grid */
+.monitoring-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+/* Chart Section */
+.chart-section {
+  margin-bottom: 40px;
+}
+
+.chart-section h2 {
+  color: #00ff00;
+  margin: 0 0 20px 0;
+  font-size: 20px;
+}
+
+/* Control Section */
+.control-section {
+  margin-bottom: 40px;
+}
+
+/* Table Section */
+.table-section {
+  margin-bottom: 40px;
+}
+
+.table-section h2 {
+  color: #00ff00;
+  margin: 0 0 20px 0;
+  font-size: 20px;
+}
+
+/* Scrollbar Styling */
+.dashboard-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.dashboard-content::-webkit-scrollbar-track {
+  background: #0f0c29;
+}
+
+.dashboard-content::-webkit-scrollbar-thumb {
+  background: #0f3460;
+  border-radius: 4px;
+}
+
+.dashboard-content::-webkit-scrollbar-thumb:hover {
+  background: #16213e;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .dashboard-content {
+    padding: 15px;
+  }
+
+  .monitoring-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+  }
+
+  .dashboard-header h1 {
+    font-size: 22px;
+  }
+}
